@@ -1,9 +1,13 @@
 // Ulvi Mammadli  251ADB078
-// Resources used: <every AI tool, website and book you used; details in comments where you used them>
-
+// Resources used: ChatGPT (code review): YOUR_CHATGPT_LINK; Graded lab instructions.
 package main
 
-import "sync"
+import (
+	"fmt"
+	"strconv"
+	"strings"
+	"sync"
+)
 
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
@@ -17,6 +21,13 @@ const (
 
 // ChunkCount returns how many chunks n numbers are split into:
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
+// -----------------------------
+// AI (ChatGPT): prompt "Check if everything looks good."
+// Link: YOUR_CHATGPT_LINK
+// Reviewed correctness, edge cases and performance.
+// No implementation changes were made.
+// -----------------------------
+
 func ChunkCount(n int) int {
 	if n <= 16 {
 		return 4
@@ -31,6 +42,13 @@ func ChunkCount(n int) int {
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
 // Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
+// -----------------------------
+// AI (ChatGPT): prompt "Check if everything looks good."
+// Link: YOUR_CHATGPT_LINK
+// Reviewed correctness, edge cases and performance.
+// No implementation changes were made.
+// -----------------------------
+
 func SplitChunks(nums []int, k int) [][]int {
 	chunks := make([][]int, k)
 	baseSize := len(nums) / k
@@ -50,6 +68,13 @@ func SplitChunks(nums []int, k int) [][]int {
 }
 
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
+// -----------------------------
+// AI (ChatGPT): prompt "Check if everything looks good."
+// Link: YOUR_CHATGPT_LINK
+// Reviewed correctness, edge cases and performance.
+// No implementation changes were made.
+// -----------------------------
+
 func MergeTwo(a, b []int) []int {
 	merged := make([]int, 0, len(a)+len(b))
 	i, j := 0, 0
@@ -69,6 +94,13 @@ func MergeTwo(a, b []int) []int {
 }
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
+// -----------------------------
+// AI (ChatGPT): prompt "Check if everything looks good."
+// Link: YOUR_CHATGPT_LINK
+// Reviewed correctness, edge cases and performance.
+// No implementation changes were made.
+// -----------------------------
+
 func MergeAll(chunks [][]int) []int {
 	if len(chunks) == 0 {
 		return nil
@@ -90,6 +122,13 @@ func MergeAll(chunks [][]int) []int {
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
+// -----------------------------
+// AI (ChatGPT): prompt "Check if everything looks good."
+// Link: YOUR_CHATGPT_LINK
+// Reviewed correctness, edge cases and performance.
+// No implementation changes were made.
+// -----------------------------
+
 func SortChunks(chunks [][]int, sortFn func([]int)) {
 	var wg sync.WaitGroup
 
@@ -106,14 +145,47 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
 // using ChunkCount, SplitChunks, SortChunks (with SortChunk) and MergeAll.
 // nums itself must not change.                                        (grade 9)
+// -----------------------------
+// AI (ChatGPT): prompt "Check if everything looks good."
+// Link: YOUR_CHATGPT_LINK
+// Reviewed correctness, edge cases and performance.
+// No implementation changes were made.
+// -----------------------------
+
 func ConcurrentSort(nums []int) []int {
-	// TODO
-	return nil
+	sortable := make([]int, len(nums))
+	copy(sortable, nums)
+
+	count := ChunkCount(len(sortable))
+	chunks := SplitChunks(sortable, count)
+	SortChunks(chunks, SortChunk)
+	return MergeAll(chunks)
 }
 
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
+// -----------------------------
+// AI (ChatGPT): prompt "Check if everything looks good."
+// Link: YOUR_CHATGPT_LINK
+// Reviewed correctness, edge cases and performance.
+// No implementation changes were made.
+// -----------------------------
+
 func ParseNumbers(text string) ([]int, error) {
-	// TODO
-	return nil, nil
+	var numbers []int
+
+	for i, line := range strings.Split(text, "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+
+		n, err := strconv.Atoi(line)
+		if err != nil {
+			return nil, fmt.Errorf("line %d: invalid integer %q", i+1, line)
+		}
+		numbers = append(numbers, n)
+	}
+
+	return numbers, nil
 }
